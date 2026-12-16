@@ -1,0 +1,378 @@
+/**
+ * Mentora Remote Zones — pannello admin.
+ * Aspetto: skill mentora-plugin-ui (neumorfo).
+ * Tutto e dentro .mrz-root: niente stili globali, niente !important.
+ */
+
+.mrz-root{
+  --bg:#e6e9f0;
+  --hi:#f2f4f9;
+  --lo:#dadee7;
+  --sh-d:#c1c6d2;
+  --sh-l:#ffffff;
+  /* Un solo livello di testo, al massimo contrasto. I tre livelli di grigio
+     di prima erano sotto la soglia AA: --ink-3 stava a 2,80:1 in chiaro e a
+     3,74:1 in scuro, contro i 4,5:1 richiesti per il testo piccolo, ed e
+     proprio sulle etichette minuscole (TIPO, IMPORTO, GRATIS SOPRA) che
+     serviva di piu. I nomi restano tre perche sono usati in giro per il
+     foglio: cambiarli tutti insieme qui e il punto unico di controllo. */
+  --ink:#242832;
+  --ink-2:#242832;
+  --ink-3:#242832;
+  --accent:#c2410c;
+  --accent-hi:#e0682f;
+  --accent-lo:#9a3209;
+  /* L'arancione quando fa da TESTO, non da fondo. --accent nudo sta a
+     4,26:1 in chiaro e 4,01:1 in scuro, sotto la soglia AA di 4,5 per il
+     testo normale; queste due varianti stanno a 6,10 e 5,10. Stesso
+     arancione, quello che si legge. */
+  --accent-testo:var(--accent-lo);
+  --ok:#17854a;
+  --warn:#b36a02;
+  --off:#8d95a8;
+  --track-off:#ccd1dd;
+  --track-on:color-mix(in srgb,var(--accent) 20%,var(--bg));
+  --track-edge:rgba(0,0,0,.12);
+  --knob-hi:#ffffff;
+  --knob-lo:#d7dbe6;
+  --r:18px;
+  --dur:260ms;
+  --spring:cubic-bezier(.34,1.45,.64,1);
+  --soft:cubic-bezier(.2,.8,.2,1);
+  --nm-out:7px 7px 15px var(--sh-d),-7px -7px 15px var(--sh-l);
+  --nm-out-sm:4px 4px 9px var(--sh-d),-4px -4px 9px var(--sh-l);
+  --nm-in:inset 5px 5px 10px var(--sh-d),inset -5px -5px 10px var(--sh-l);
+  --nm-in-sm:inset 3px 3px 6px var(--sh-d),inset -3px -3px 6px var(--sh-l);
+  --grad:linear-gradient(145deg,var(--hi),var(--lo));
+
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  margin:0 0 0 -20px;
+  padding:0;
+  min-height:calc(100vh - 32px);
+}
+
+@media (prefers-color-scheme:dark){
+  .mrz-root{
+    --bg:#2b2e35;--hi:#32363f;--lo:#24272e;--sh-d:#1f2127;--sh-l:#383d47;
+    /* In scuro il testo e bianco pieno: 13,59:1 sul fondo del pannello. */
+    --ink:#ffffff;--ink-2:#ffffff;--ink-3:#ffffff;
+    --accent:#e0682f;--accent-hi:#f08048;--accent-lo:#b4480f;
+    --accent-testo:var(--accent-hi);
+    --ok:#3ecf80;--warn:#f0ae3c;--off:#5d6578;
+    --track-off:#1d1f25;--track-on:color-mix(in srgb,var(--accent) 30%,#1d1f25);
+    --track-edge:rgba(0,0,0,.5);--knob-hi:#4c525e;--knob-lo:#343944;
+    color-scheme:dark;
+  }
+}
+
+.mrz-root *{box-sizing:border-box}
+.mrz-wrap{max-width:1020px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 56px}
+.mrz-root h1,.mrz-root h2{margin:0;color:var(--ink);text-wrap:balance}
+.mrz-root :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* intestazione */
+.mrz-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.mrz-mark{width:46px;height:46px;flex:none;border-radius:50%;background:var(--grad);box-shadow:var(--nm-out-sm);display:grid;place-items:center;color:var(--accent)}
+.mrz-mark svg{width:22px;height:22px}
+.mrz-titles{flex:1 1 220px;min-width:0}
+.mrz-root h1{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.mrz-sub{font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.mrz-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--grad);box-shadow:var(--nm-out-sm);font-size:12.5px;font-weight:600;color:var(--ink-2)}
+
+/* LED: spento e un vetrino scuro, non un cerchio piatto */
+.mrz-led{width:9px;height:9px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--off) 70%,var(--sh-l)),var(--off) 70%,color-mix(in srgb,var(--off) 55%,#000));
+  box-shadow:inset 0 0 0 1px var(--track-edge),inset 1px 1px 2px rgba(0,0,0,.35)}
+.mrz-led.on{background:radial-gradient(circle at 38% 32%,#8ff0b8,var(--ok) 62%,#065c32);
+  box-shadow:0 0 9px color-mix(in srgb,var(--ok) 70%,transparent)}
+
+/* avvisi */
+.mrz-flash{background:var(--grad);border-radius:14px;box-shadow:var(--nm-out-sm);padding:14px 18px;margin-bottom:20px;font-size:13.5px}
+.mrz-flash p{margin:0 0 10px}
+.mrz-flash-warn{border-left:4px solid var(--warn)}
+/* L'invito alla Pro non e un allarme: filetto nel colore del marchio, non in
+   quello degli avvisi. L'arancione pieno qui direbbe «c'e un problema». */
+.mrz-flash-pro{border-left:4px solid var(--accent-testo)}
+
+/* contatori */
+.mrz-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:14px;margin-bottom:24px}
+.mrz-stat{background:var(--bg);border-radius:14px;box-shadow:var(--nm-in);padding:15px 17px}
+.mrz-stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mrz-stat span{font-size:11px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.mrz-stat-alert b{color:var(--accent)}
+
+/* tab */
+.mrz-seg{position:relative;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--bg);box-shadow:var(--nm-in);margin-bottom:22px;overflow-x:auto}
+.mrz-thumb{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--grad);box-shadow:var(--nm-out-sm);transition:transform var(--dur) var(--spring),width var(--dur) var(--spring);pointer-events:none}
+.mrz-seg button{position:relative;flex:1 0 auto;min-height:40px;padding:0 18px;border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:13.5px;font-weight:600;white-space:nowrap;border-radius:999px;transition:color var(--dur) var(--soft)}
+.mrz-seg button[aria-selected="true"]{color:var(--accent)}
+
+/* pannelli */
+.mrz-panel{animation:mrz-rise var(--dur) var(--soft) both}
+/* L'attributo hidden deve vincere sul display dichiarato qui dentro: il
+   display:none del browser e una regola dell'user agent, quindi .mrz-stack
+   con il suo display:grid lo batteva e le schede non nascondevano niente.
+   Si vince con la specificita del contenitore, non con !important. */
+.mrz-root [hidden]{display:none}
+/* Due pannelli adiacenti non si toccano: l'ombra del secondo sfondava sopra
+   il pulsante Salva del primo, che sembrava sovrapposto. */
+.mrz-panel + .mrz-panel{margin-top:22px}
+@keyframes mrz-rise{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+.mrz-stack{display:grid;gap:16px}
+.mrz-card{background:var(--grad);border-radius:var(--r);box-shadow:var(--nm-out);padding:20px}
+.mrz-root h2{font-size:15px;font-weight:600}
+.mrz-hint{font-size:12.5px;color:var(--ink-2);margin:4px 0 0}
+
+/* fascia */
+.mrz-tier{display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:start}
+.mrz-tier-main{min-width:0}
+.mrz-tier-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mrz-badge{font-size:11px;padding:4px 9px;border-radius:7px;background:var(--bg);box-shadow:var(--nm-in-sm);color:var(--ink-2);letter-spacing:.05em}
+.mrz-controls{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.mrz-field{display:grid;gap:6px;min-width:0}
+.mrz-grow{flex:1 1 190px}
+.mrz-field label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.mrz-well{display:flex;align-items:center;gap:7px;background:var(--bg);border-radius:12px;box-shadow:var(--nm-in-sm);padding:0 13px;height:44px}
+.mrz-well span{font-size:13px;color:var(--ink-3)}
+.mrz-well input,.mrz-well select{border:0;background:none;color:var(--ink);font-size:14px;font-weight:600;height:100%;min-width:0;width:100%;outline:none;box-shadow:none;margin:0}
+.mrz-well input:focus,.mrz-well select:focus{box-shadow:none;outline:none}
+/* Sopra un menu a tendina il testo passa all'arancione: il campo e un
+   rettangolo scavato come quelli di testo, e da fermo non dice che si apre.
+   Vale anche col fuoco da tastiera, altrimenti chi non usa il mouse non
+   avrebbe nessun segnale. */
+.mrz-well:hover select,
+.mrz-well select:focus-visible{color:var(--accent-testo)}
+.mrz-well-num{width:130px}
+.mrz-well-sel{width:178px;position:relative}
+/* La freccina. Il colore del testo al passaggio del mouse non bastava: da
+   fermo il campo resta un rettangolo scavato identico a quello di testo, e
+   nessuno apre un menu che non sa di essere un menu. Disegnata con due bordi
+   invece che con un'immagine, cosi eredita il tema senza una seconda copia
+   per lo scuro e segue il testo quando passa all'arancione. */
+.mrz-well-sel select{appearance:none;-webkit-appearance:none;padding-right:16px}
+.mrz-well-sel::after{content:"";position:absolute;right:13px;top:50%;margin-top:-6px;
+  width:7px;height:7px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);
+  transform:rotate(45deg);pointer-events:none;transition:border-color var(--dur) var(--soft)}
+.mrz-well-sel:hover::after,
+.mrz-well-sel:focus-within::after{border-color:var(--accent-testo)}
+
+/* interruttore */
+.mrz-sw{width:58px;height:32px;flex:none;border-radius:999px;border:0;padding:4px;cursor:pointer;
+  background:var(--track-off);
+  box-shadow:inset 3px 3px 7px var(--track-edge),
+             inset -2px -2px 5px color-mix(in srgb,var(--sh-l) 45%,transparent),
+             inset 0 0 0 1px var(--track-edge);
+  transition:background var(--dur) var(--soft),box-shadow var(--dur) var(--soft)}
+.mrz-sw[aria-checked="true"]{background:var(--track-on);
+  box-shadow:inset 3px 3px 7px color-mix(in srgb,var(--accent-lo) 45%,transparent),
+             inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
+.mrz-knob{display:block;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(145deg,var(--knob-hi),var(--knob-lo));
+  box-shadow:2px 3px 6px rgba(0,0,0,.3),
+             -1px -1px 3px color-mix(in srgb,var(--sh-l) 70%,transparent),
+             inset 0 -1px 2px rgba(0,0,0,.14);
+  transition:transform var(--dur) var(--spring),background var(--dur) var(--soft),box-shadow var(--dur) var(--soft)}
+.mrz-sw[aria-checked="true"] .mrz-knob{transform:translateX(26px);
+  background:linear-gradient(145deg,var(--accent-hi),var(--accent-lo));
+  box-shadow:2px 3px 7px color-mix(in srgb,var(--accent-lo) 55%,transparent),
+             inset 0 1px 1px rgba(255,255,255,.4)}
+.mrz-sw:active .mrz-knob{transform:scaleX(1.14)}
+.mrz-sw[aria-checked="true"]:active .mrz-knob{transform:translateX(26px) scaleX(1.14)}
+.mrz-sw-row{display:flex;align-items:center;gap:11px;height:44px}
+.mrz-sw-row em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+
+/* pulsanti */
+.mrz-btn{min-height:44px;padding:0 20px;border:0;border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:600;
+  background:var(--grad);color:var(--ink);box-shadow:var(--nm-out-sm);
+  transition:transform 140ms var(--spring),box-shadow 140ms var(--soft)}
+.mrz-btn:hover{transform:translateY(-1px)}
+.mrz-btn:active{transform:translateY(1px);box-shadow:var(--nm-in-sm)}
+.mrz-btn-primary{background:linear-gradient(145deg,var(--accent-hi),var(--accent-lo));color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.25)}
+.mrz-btn-primary:active{box-shadow:inset 3px 3px 7px rgba(0,0,0,.35)}
+.mrz-btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.mrz-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:4px;padding-bottom:4px}
+
+/* esito */
+.mrz-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.mrz-readout{background:var(--bg);border-radius:14px;box-shadow:var(--nm-in);padding:18px;margin-top:16px}
+.mrz-readout.mrz-flashing{animation:mrz-flash 420ms var(--soft)}
+@keyframes mrz-flash{from{transform:scale(.985)}to{transform:none}}
+.mrz-verdict{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mrz-tierchip{font-weight:600;font-size:14px;padding:8px 14px;border-radius:10px;color:#fff;
+  background:linear-gradient(145deg,var(--accent-hi),var(--accent-lo));box-shadow:var(--nm-out-sm)}
+.mrz-tierchip.mrz-none{background:var(--grad);color:var(--ink-2);text-shadow:none}
+.mrz-fee{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto}
+.mrz-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12px;margin:0}
+.mrz-kv dt{color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.mrz-kv dd{margin:0;color:var(--ink)}
+
+/* dati e copertura */
+.mrz-dati{margin-bottom:22px}
+.mrz-dati-griglia{display:flex;flex-direction:column;gap:16px}
+.mrz-dati-form{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;margin:0}
+/* I due controlli non devono stringersi fino a toccarsi: a questa larghezza
+   si appiccicavano all'interruttore accanto. */
+.mrz-dati-form > .mrz-field,.mrz-dati-form > fieldset{flex:0 0 auto}
+.mrz-dati-form .mrz-btn{margin-left:auto}
+.mrz-dati-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.mrz-dati-form legend{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0;margin-bottom:6px}
+/* L'azione sta su una riga sua, sotto un filetto: in fila con «Salva»
+   sembravano due pulsanti dello stesso gruppo, e non lo sono — uno salva una
+   preferenza, l'altro parla col server. */
+.mrz-aggiorna{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  margin:0;padding-top:16px;box-shadow:inset 0 1px 0 var(--sh-d),inset 0 2px 0 var(--sh-l)}
+.mrz-quando{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* La scelta della copertura: due radio veri, travestiti da segmenti. Non
+   due <div> cliccabili — con le frecce si cambia opzione come in ogni altro
+   gruppo di radio, e senza JavaScript funziona lo stesso. */
+.mrz-scelta{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--nm-in-sm)}
+/* `text-transform` e `letter-spacing` vanno annullati: qui dentro siamo in un
+   .mrz-field, e la regola delle etichette dei campi renderebbe MAIUSCOLO anche
+   il nome dell'opzione, che e una scelta da leggere e non un'etichetta. */
+.mrz-field .mrz-opzione{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 15px;border-radius:999px;
+  cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+  text-transform:none;letter-spacing:normal;
+  transition:background var(--dur) var(--soft),color var(--dur) var(--soft)}
+.mrz-opzione input{position:absolute;opacity:0;width:0;height:0}
+.mrz-opzione:has(input:checked){background:var(--grad);box-shadow:var(--nm-out-sm);color:var(--accent-testo)}
+/* Il focus da tastiera deve vedersi sull'etichetta, non sul radio nascosto. */
+.mrz-opzione:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+
+/* Il racconto dell'ultima sincronizzazione. Sta sotto l'azione perche
+   risponde alla domanda che viene dopo aver premuto — «e allora, cos'e
+   cambiato?» — e perche e la sola cosa in pagina che faccia vedere che
+   l'abbonamento lavora anche quando nessuno guarda. */
+.mrz-sync{margin-top:14px;padding-top:14px;box-shadow:inset 0 1px 0 var(--sh-d),inset 0 2px 0 var(--sh-l)}
+.mrz-sync .mrz-quando{margin:0}
+.mrz-sync-ultima{margin:7px 0 0;font-size:13px;color:var(--ink)}
+/* La gerarchia qui la fa il **peso**, non il colore: in questo pannello
+   `--ink` e `--ink-2` sono lo stesso colore (misurati: 12,13:1 in chiaro e
+   13,59:1 in scuro, bianco pieno), perche la regola del massimo contrasto li
+   ha fatti coincidere. Scrivere `--ink-2` per «smorzare» la data non
+   smorzerebbe niente e farebbe credere il contrario a chi legge il CSS. */
+.mrz-sync-ultima strong{margin-right:7px;font-weight:600;font-variant-numeric:tabular-nums}
+.mrz-sync .mrz-dettaglio ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:12.5px}
+.mrz-sync .mrz-dettaglio li{margin:4px 0}
+.mrz-sync .mrz-dettaglio strong{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Il dettaglio tecnico di un errore: c'e, ma non e la prima cosa che si legge. */
+.mrz-dettaglio{margin-top:10px;font-size:12px}
+.mrz-dettaglio summary{cursor:pointer;color:var(--ink-2)}
+.mrz-dettaglio code{display:block;margin-top:7px;padding:9px 11px;border-radius:9px;
+  background:var(--bg);box-shadow:var(--nm-in-sm);font-size:11.5px;word-break:break-word}
+
+/* scheda zone */
+.mrz-filtri{align-items:flex-end}
+/* La spunta e un <input type=checkbox> vero travestito: deve funzionare
+   senza JavaScript, perche i filtri viaggiano nell'URL. */
+.mrz-check{display:flex;align-items:center;gap:9px;height:44px;padding:0 15px;cursor:pointer;
+  background:var(--bg);border-radius:12px;box-shadow:var(--nm-in-sm);font-size:13px;font-weight:600}
+.mrz-check input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+
+/* La tabella e contenuto da leggere, quindi incavata: in questa pagina il
+   rilievo vuol dire «ci clicchi». */
+.mrz-tabella-wrap{margin-top:16px;background:var(--bg);border-radius:14px;box-shadow:var(--nm-in);
+  padding:6px 4px;overflow-x:auto}
+.mrz-tabella{width:100%;border-collapse:collapse;font-size:13.5px}
+.mrz-tabella caption{text-align:left}
+.mrz-tabella th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);padding:10px 14px;white-space:nowrap}
+.mrz-tabella td{padding:11px 14px;vertical-align:middle}
+/* Il filetto fra le righe e fatto con le due ombre del materiale, non con un
+   bordo: una linea piatta spaccherebbe la superficie continua. */
+.mrz-tabella tbody tr + tr td{box-shadow:inset 0 1px 0 var(--sh-d),inset 0 2px 0 var(--sh-l)}
+.mrz-tabella tbody tr:hover td{background:color-mix(in srgb,var(--hi) 55%,transparent)}
+.mrz-c-paese{white-space:nowrap}
+.mrz-c-cap{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+/* Non tutte le regole sono un CAP: un paese intero o una regione si leggono a
+   parole, e si vede che non sono un numero. */
+.mrz-c-parola{font-weight:400;font-style:italic;color:var(--ink-2)}
+.mrz-c-fonte{font-size:12px;color:var(--ink-2);white-space:nowrap}
+
+/* Chip di stato. L'arancione in questo pannello vuol dire gia «fascia», e
+   un accento solo per pannello: lo stato usa i colori dello stato. */
+.mrz-chip{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 8px;border-radius:7px;background:var(--bg);box-shadow:var(--nm-in-sm);
+  color:var(--warn);margin-left:7px;vertical-align:middle}
+.mrz-chip-mia{color:var(--ok);margin:0 7px 0 0}
+
+/* In tabella la fascia e piccola e scalata: tre chip arancioni identici su
+   58 righe sarebbero rumore, cosi invece si legge come una scala. */
+.mrz-tabella .mrz-tierchip{display:inline-block;min-width:26px;text-align:center;
+  font-size:12px;padding:4px 9px;border-radius:8px}
+.mrz-tabella .mrz-t1{background:linear-gradient(145deg,color-mix(in srgb,var(--accent-hi) 45%,var(--bg)),color-mix(in srgb,var(--accent-lo) 45%,var(--bg)));color:var(--ink)}
+.mrz-tabella .mrz-t2{background:linear-gradient(145deg,color-mix(in srgb,var(--accent-hi) 75%,var(--bg)),color-mix(in srgb,var(--accent-lo) 75%,var(--bg)))}
+
+.mrz-paginazione{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:14px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mrz-pagine{display:flex;gap:8px}
+.mrz-pagine .mrz-btn{min-height:36px;padding:0 14px;font-size:12.5px;text-decoration:none;
+  display:inline-flex;align-items:center}
+.mrz-vuoto{margin:18px 0 0;padding:22px;text-align:center;background:var(--bg);border-radius:14px;
+  box-shadow:var(--nm-in);color:var(--ink-2)}
+.mrz-provenienza{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:11.5px;
+  letter-spacing:.04em;color:var(--ink-3)}
+
+/* I crediti dei dati: si devono poter leggere, non solo esserci. L'attribuzione
+   e la frase sulla classificazione sono una condizione del permesso dell'UPU,
+   quindi niente grigio sotto soglia — si usa --ink-2, non --ink-3. */
+.mrz-crediti{margin:10px 0 0;max-width:72ch;font-size:12px;line-height:1.55;color:var(--ink-2)}
+
+/* La fonte della singola riga. Sta sotto il nome del dataset e si taglia a una
+   riga: per esteso e nel `title`, perche una tabella di 400 regole con le note
+   intere non si legge piu. --ink-2, non --ink-3: e un'attribuzione dovuta. */
+.mrz-c-fonte .mrz-nota{display:block;max-width:34ch;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;margin-top:3px;font-size:11px;color:var(--ink-2)}
+
+/* esclusioni */
+.mrz-form-zone{margin:0}
+.mrz-c-spunta{width:46px;text-align:center}
+.mrz-c-spunta input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+/* Una riga ignorata deve **vedersi** ignorata, non solo avere la spunta:
+   si legge la tabella prima di leggere le caselle. Testo barrato e non
+   solo sbiadito, perche sbiadito da solo sembra disabilitato. */
+.mrz-riga-esclusa td{opacity:.55}
+.mrz-riga-esclusa .mrz-c-cap,.mrz-riga-esclusa td:nth-child(4){text-decoration:line-through}
+.mrz-riga-esclusa .mrz-c-spunta{opacity:1}
+.mrz-esclusioni{margin-top:26px;padding-top:20px;box-shadow:inset 0 1px 0 var(--sh-d),inset 0 2px 0 var(--sh-l)}
+.mrz-esclusioni h3{margin:0;font-size:15px;color:var(--ink)}
+.mrz-esclusioni .mrz-flash{margin-top:14px}
+.mrz-esclusioni form{margin-top:12px}
+.mrz-paginazione .mrz-btn-primary{min-height:36px;padding:0 16px;font-size:12.5px}
+
+/* le tue regole: import ed export */
+.mrz-mie-regole{margin-top:26px;padding-top:20px;box-shadow:inset 0 1px 0 var(--sh-d),inset 0 2px 0 var(--sh-l)}
+/* Il colore va detto: wp-admin ha una sua regola sugli h3 e qui dentro
+   vincerebbe, lasciando il titolo quasi invisibile sul fondo scuro. */
+.mrz-mie-regole h3{margin:0;font-size:15px;color:var(--ink)}
+.mrz-carica{margin:0;flex:1 1 320px}
+.mrz-well input[type=file]{font-size:12.5px;font-weight:500;padding:0}
+.mrz-well input[type=file]::file-selector-button{margin-right:10px;border:0;border-radius:9px;cursor:pointer;
+  padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--ink);
+  background:var(--grad);box-shadow:var(--nm-out-sm)}
+.mrz-avviso{margin-top:12px}
+.mrz-avviso>p{margin:0}
+/* I paesi di un avviso: un elenco da scorrere, non una frase. */
+.mrz-paesi{margin:7px 0 0;line-height:1.7}
+
+/* Le righe scartate da un import: numero di riga, com'era, e il motivo. */
+.mrz-scarti{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;max-height:260px;overflow-y:auto}
+.mrz-scarti li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;
+  padding:8px 12px;border-radius:10px;background:var(--bg);box-shadow:var(--nm-in-sm)}
+.mrz-scarti b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+.mrz-scarti code{font-size:11.5px;color:var(--warn);margin-left:auto}
+
+@media (max-width:600px){
+  .mrz-root{margin-left:-10px}
+  .mrz-check{width:100%}
+  .mrz-fee{margin-left:0;width:100%}
+  .mrz-well-num,.mrz-well-sel{width:100%}
+  .mrz-field{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .mrz-root *{animation-duration:1ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important}
+}

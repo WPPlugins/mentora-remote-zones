@@ -1,0 +1,974 @@
+# Copyright (C) 2026 Mentora Labs
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mentora Remote Zones 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mentora-remote-zones\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-29T21:52:59+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mentora-remote-zones\n"
+
+#. Plugin Name of the plugin
+#: mentora-remote-zones.php
+msgid "Mentora Remote Zones"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: mentora-remote-zones.php
+msgid "https://www.mentoralabs.it/plugin/remote-zones"
+msgstr ""
+
+#. Description of the plugin
+#: mentora-remote-zones.php
+msgid "Adds a surcharge to deliveries to remote areas: minor islands, high mountains, rural areas and overseas territories."
+msgstr ""
+
+#. Author of the plugin
+#: mentora-remote-zones.php
+msgid "Mentora Labs"
+msgstr ""
+
+#. Author URI of the plugin
+#: mentora-remote-zones.php
+msgid "https://www.mentoralabs.it"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:479
+#: includes/admin/class-mrz-admin.php:543
+#: includes/admin/class-mrz-admin.php:628
+#: includes/admin/class-mrz-admin.php:701
+#: includes/admin/class-mrz-admin.php:766
+#: includes/admin/class-mrz-admin.php:801
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+msgid "That is not a country code."
+msgstr ""
+
+#: includes/admin/views/settings.php:159
+msgid "Coverage"
+msgstr ""
+
+msgid "Shop country only"
+msgstr ""
+
+msgid "The whole world"
+msgstr ""
+
+#. translators: %s: country name.
+#, php-format
+msgid "Skip the whole of %s"
+msgstr ""
+
+msgid "Export everything"
+msgstr ""
+
+msgid "Licence updated."
+msgstr ""
+
+msgid "That licence key was not accepted."
+msgstr ""
+
+#. translators: %s: the licence key, with the middle hidden.
+#, php-format
+msgid "Licence %s"
+msgstr ""
+
+msgid "Remove from this site"
+msgstr ""
+
+msgid "Licence key"
+msgstr ""
+
+msgid "The key you received when you bought Pro"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "There is no Mentora licence to activate on this site."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:127
+msgid "WooCommerce does not know which country your shop is in yet. Set it in WooCommerce settings, then download again."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:131
+msgid "Our server answered with an error. It is on our side, not yours: try again in a few minutes."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:135
+msgid "The answer from our server could not be read. Try again in a few minutes."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:140
+msgid "Your server could not open a secure connection to ours. It usually means an out-of-date certificate store on your hosting, or a company proxy in the way: your hosting support will know. The data can also be imported from a CSV file."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:143
+msgid "We could not reach our server from your site. It may be a temporary network problem, or your hosting blocking outgoing connections: try again, and if it keeps failing ask your hosting support."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:172
+msgid "No licence has been activated on this site yet. Everything you already have keeps working, but no new data will arrive until you activate it."
+msgstr ""
+
+#. translators: %d: number of days the plugin keeps working while the licence server cannot be reached.
+#: includes/admin/class-mrz-admin.php:191
+#, php-format
+msgid "We could not reach the licence server. Everything keeps working normally for %d more day while we keep trying."
+msgid_plural "We could not reach the licence server. Everything keeps working normally for %d more days while we keep trying."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-mrz-admin.php:205
+msgid "The licence server has not answered for two weeks, so new data is on hold. Nothing has been removed: the zones you already have keep working, and the cart is unaffected."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:212
+msgid "Your licence has expired. The zones you already have keep working and nothing has been removed, but no new data will arrive until it is renewed."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:219
+msgid "This licence was not recognised. The zones you already have keep working and nothing has been removed, but no new data will arrive until it is sorted out."
+msgstr ""
+
+#. translators: %s: the first characters of a postcode.
+#: includes/admin/class-mrz-admin.php:276
+#, php-format
+msgid "starts with %s"
+msgstr ""
+
+#. translators: %s: state or region code.
+#: includes/admin/class-mrz-admin.php:286
+#, php-format
+msgid "region %s"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:293
+msgid "the whole country"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:296
+msgid "by locality name"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:299
+msgid "rural postcodes"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:332
+#: includes/admin/class-mrz-admin.php:350
+#: includes/admin/class-mrz-admin.php:351
+#: includes/admin/views/settings.php:29
+msgid "Remote zones"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:412
+msgid "No remote zone"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:413
+msgid "Standard delivery"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:414
+msgid "Check failed. Please try again."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:415
+#: includes/admin/views/settings.php:639
+msgid "Tier"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:416
+msgid "tier disabled"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:435
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:652
+msgid "No file arrived, or it was too large for this server."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:662
+msgid "That upload did not look genuine."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:671
+msgid "Only .csv files, please."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:868
+msgid "postcode"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:869
+msgid "city"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:870
+msgid "postcode prefix"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:871
+msgid "regular expression"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:872
+msgid "region"
+msgstr ""
+
+#. translators: %s: the country code found in the file, or "(empty)".
+#: includes/admin/class-mrz-admin.php:880
+#, php-format
+msgid "Invalid country code: %s"
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:881
+msgid "(empty)"
+msgstr ""
+
+#. translators: %s: the match type found in the file.
+#: includes/admin/class-mrz-admin.php:887
+#, php-format
+msgid "Unknown match type: %s"
+msgstr ""
+
+#. translators: %d: maximum number of characters allowed.
+#: includes/admin/class-mrz-admin.php:894
+#, php-format
+msgid "The regular expression is longer than %d characters."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:899
+msgid "The regular expression does not compile."
+msgstr ""
+
+#. translators: 1: match type, for example postcode_range. 2: field name, for example "postcode".
+#: includes/admin/class-mrz-admin.php:905
+#, php-format
+msgid "%1$s needs a %2$s."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:914
+msgid "postcode_city needs a city: without one it would also match every other town sharing that postcode."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:917
+msgid "postcode_range needs both ends."
+msgstr ""
+
+#. translators: 1: lower end of the range. 2: upper end.
+#: includes/admin/class-mrz-admin.php:922
+#, php-format
+msgid "The range %1$s-%2$s cannot be compared: no postcode would ever fall inside it."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:928
+msgid "The row could not be read."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:946
+msgid "Skipped: automatic updates are off."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:949
+msgid "Skipped: the licence has expired. Nothing was removed."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:952
+msgid "Skipped: the licence was not recognised. Nothing was removed."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:956
+msgid "Skipped: no licence is active on this site."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:967
+msgid "Skipped: the licence server has not answered for two weeks. Nothing was removed."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:970
+msgid "Skipped: automatic updates are part of Pro."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:977
+msgid "Nothing to update."
+msgstr ""
+
+#. translators: %d: number of zones added.
+#: includes/admin/class-mrz-admin.php:998
+#, php-format
+msgid "%d zone added"
+msgid_plural "%d zones added"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of zones changed.
+#: includes/admin/class-mrz-admin.php:1003
+#, php-format
+msgid "%d zone changed"
+msgid_plural "%d zones changed"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of zones removed.
+#: includes/admin/class-mrz-admin.php:1008
+#, php-format
+msgid "%d zone removed"
+msgid_plural "%d zones removed"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of datasets that could not be updated.
+#: includes/admin/class-mrz-admin.php:1013
+#, php-format
+msgid "%d dataset could not be updated"
+msgid_plural "%d datasets could not be updated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-mrz-admin.php:1017
+msgid "Checked: nothing had changed."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:1030
+msgid "Permission denied."
+msgstr ""
+
+#: includes/admin/class-mrz-admin.php:1038
+msgid "Invalid country."
+msgstr ""
+
+#. translators: 1: plugin version, 2: store country code.
+#: includes/admin/views/settings.php:34
+#, php-format
+msgid "Version %1$s · store in %2$s"
+msgstr ""
+
+#: includes/admin/views/settings.php:43
+msgid "Pro license active"
+msgstr ""
+
+#: includes/admin/views/settings.php:43
+msgid "Free version"
+msgstr ""
+
+#: includes/admin/views/settings.php:49
+msgid "Settings saved."
+msgstr ""
+
+#: includes/admin/views/settings.php:56
+msgid "The remote zones for your country were not downloaded."
+msgstr ""
+
+#: includes/admin/views/settings.php:59
+msgid "The plugin keeps working with the rules it already has, and you can import a CSV by hand."
+msgstr ""
+
+#: includes/admin/views/settings.php:63
+msgid "Technical detail"
+msgstr ""
+
+#: includes/admin/views/settings.php:104
+#: includes/admin/views/settings.php:340
+#: includes/admin/views/settings.php:504
+msgid "Zones recognised"
+msgstr ""
+
+#: includes/admin/views/settings.php:108
+msgid "Data updated"
+msgstr ""
+
+#: includes/admin/views/settings.php:114
+msgid "Outside your plan"
+msgstr ""
+
+#: includes/admin/views/settings.php:161
+msgid "This plugin uses the zones it has: the dataset it downloads for the shop country, plus any rule you add or import yourself, in any country. Worldwide datasets, carrier lists and the weekly refresh are a service of Mentora Remote Zones Pro, a separate download."
+msgstr ""
+
+#: includes/admin/views/settings.php:178
+msgid "Automatic updates"
+msgstr ""
+
+#: includes/admin/views/settings.php:183
+#: includes/admin/views/settings.php:188
+msgid "The plugin may call our server"
+msgstr ""
+
+#: includes/admin/views/settings.php:184
+#: includes/admin/views/settings.php:188
+msgid "Never call on its own"
+msgstr ""
+
+#: includes/admin/views/settings.php:185
+msgid "Let the plugin contact the Mentora server on its own"
+msgstr ""
+
+#: includes/admin/views/settings.php:193
+#: includes/admin/views/settings.php:463
+msgid "Save"
+msgstr ""
+
+#. translators: %s: date of the last download.
+#: includes/admin/views/settings.php:214
+#, php-format
+msgid "Downloaded %s"
+msgstr ""
+
+#: includes/admin/views/settings.php:215
+msgid "No zones yet: the plugin has not contacted our server."
+msgstr ""
+
+#: includes/admin/views/settings.php:221
+msgid "Update now"
+msgstr ""
+
+#: includes/admin/views/settings.php:222
+msgid "Download now"
+msgstr ""
+
+#: includes/admin/views/settings.php:285
+msgid "New data is on hold."
+msgstr ""
+
+#. translators: %s: date and time of the next automatic update.
+#: includes/admin/views/settings.php:296
+#, php-format
+msgid "Next automatic update %s"
+msgstr ""
+
+#: includes/admin/views/settings.php:299
+msgid "Automatic updates are off."
+msgstr ""
+
+#: includes/admin/views/settings.php:301
+msgid "No automatic update scheduled yet."
+msgstr ""
+
+#: includes/admin/views/settings.php:314
+msgid "Earlier updates"
+msgstr ""
+
+#: includes/admin/views/settings.php:331
+msgid "This version downloads the dataset of the shop country. Rules you add or import yourself work in every country, and nothing here is limited by a licence."
+msgstr ""
+
+#: includes/admin/views/settings.php:339
+msgid "Tiers and prices"
+msgstr ""
+
+#: includes/admin/views/settings.php:341
+#: includes/admin/views/settings.php:982
+msgid "Test an address"
+msgstr ""
+
+#: includes/admin/views/settings.php:344
+msgid "Sections"
+msgstr ""
+
+#. translators: %d: tier number, 1 to 3.
+#: includes/admin/views/settings.php:368
+#, php-format
+msgid "Enable tier %d"
+msgstr ""
+
+#. translators: %d: tier number, 1 to 3.
+#: includes/admin/views/settings.php:378
+#, php-format
+msgid "TIER %d"
+msgstr ""
+
+#: includes/admin/views/settings.php:385
+msgid "Type"
+msgstr ""
+
+#: includes/admin/views/settings.php:390
+msgid "Fixed amount"
+msgstr ""
+
+#: includes/admin/views/settings.php:391
+msgid "Fixed + per kg"
+msgstr ""
+
+#: includes/admin/views/settings.php:392
+msgid "Per kg only"
+msgstr ""
+
+#: includes/admin/views/settings.php:393
+msgid "Percentage"
+msgstr ""
+
+#: includes/admin/views/settings.php:404
+msgid "Amount"
+msgstr ""
+
+#: includes/admin/views/settings.php:415
+msgid "Free above"
+msgstr ""
+
+#: includes/admin/views/settings.php:438
+msgid "Block this whole tier"
+msgstr ""
+
+#: includes/admin/views/settings.php:443
+#: includes/admin/views/settings.php:448
+msgid "Checkout blocked"
+msgstr ""
+
+#: includes/admin/views/settings.php:444
+#: includes/admin/views/settings.php:448
+msgid "Ships normally"
+msgstr ""
+
+#: includes/admin/views/settings.php:445
+msgid "Block checkout for every destination in this tier"
+msgstr ""
+
+#: includes/admin/views/settings.php:450
+msgid "Unserviced destinations already block themselves. This blocks everything in the tier, minor islands included."
+msgstr ""
+
+#: includes/admin/views/settings.php:506
+msgid "The destinations this shop will recognise, with the plan you have now. A destination that is not in this list gets no surcharge."
+msgstr ""
+
+#. translators: 1: rules now in place, 2: rules added, 3: rules removed.
+#: includes/admin/views/settings.php:521
+#, php-format
+msgid "Imported: %1$s rules of yours, %2$s added, %3$s removed."
+msgstr ""
+
+#. translators: %s: how many rows were rejected.
+#: includes/admin/views/settings.php:538
+#, php-format
+msgid "%s row was left out, and nothing invalid went in:"
+msgid_plural "%s rows were left out, and nothing invalid went in:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: line number in the file.
+#: includes/admin/views/settings.php:547
+#, php-format
+msgid "line %s"
+msgstr ""
+
+#: includes/admin/views/settings.php:556
+msgid "Only the first 50 are listed."
+msgstr ""
+
+#: includes/admin/views/settings.php:570
+#: includes/admin/views/settings.php:636
+#: includes/admin/views/settings.php:987
+msgid "Country"
+msgstr ""
+
+#: includes/admin/views/settings.php:573
+msgid "All"
+msgstr ""
+
+#: includes/admin/views/settings.php:585
+msgid "Search"
+msgstr ""
+
+#: includes/admin/views/settings.php:587
+msgid "name or postcode"
+msgstr ""
+
+#: includes/admin/views/settings.php:593
+msgid "To verify only"
+msgstr ""
+
+#: includes/admin/views/settings.php:596
+msgid "Filter"
+msgstr ""
+
+#: includes/admin/views/settings.php:604
+msgid "No zone matches these filters."
+msgstr ""
+
+#: includes/admin/views/settings.php:605
+msgid "No zone installed yet."
+msgstr ""
+
+#: includes/admin/views/settings.php:632
+msgid "Zones recognised by this shop"
+msgstr ""
+
+#: includes/admin/views/settings.php:635
+msgid "Skip"
+msgstr ""
+
+#: includes/admin/views/settings.php:637
+#: includes/admin/views/settings.php:997
+msgid "Postcode"
+msgstr ""
+
+#: includes/admin/views/settings.php:638
+msgid "Locality"
+msgstr ""
+
+#: includes/admin/views/settings.php:640
+msgid "Source"
+msgstr ""
+
+#. translators: %s: name of the zone.
+#: includes/admin/views/settings.php:651
+#, php-format
+msgid "Ignore %s"
+msgstr ""
+
+#: includes/admin/views/settings.php:658
+msgid "not checked against a source yet"
+msgstr ""
+
+#: includes/admin/views/settings.php:658
+msgid "to verify"
+msgstr ""
+
+#: includes/admin/views/settings.php:664
+msgid "yours"
+msgstr ""
+
+#: includes/admin/views/settings.php:689
+msgid "Save what to skip"
+msgstr ""
+
+#. translators: 1: first row shown, 2: last row shown, 3: total rows.
+#: includes/admin/views/settings.php:697
+#, php-format
+msgid "%1$s–%2$s of %3$s"
+msgstr ""
+
+#: includes/admin/views/settings.php:708
+msgid "Previous"
+msgstr ""
+
+#: includes/admin/views/settings.php:711
+msgid "Next"
+msgstr ""
+
+#: includes/admin/views/settings.php:722
+msgid "Zones you skip"
+msgstr ""
+
+#. translators: %s: how many zones are skipped.
+#: includes/admin/views/settings.php:729
+#, php-format
+msgid "%s zone is skipped: no surcharge, no block."
+msgid_plural "%s zones are skipped: no surcharge, no block."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/settings.php:732
+msgid "None yet. Tick a zone in the table above if you do not agree with us about it."
+msgstr ""
+
+#: includes/admin/views/settings.php:747
+msgid "A skipped zone stops counting, but the address is not emptied: if a wider rule covers it — a postcode band, a whole country — that one still applies. «Test an address» shows what is left."
+msgstr ""
+
+#. translators: %s: how many orphaned exclusions.
+#: includes/admin/views/settings.php:784
+#, php-format
+msgid "%s exclusion no longer matches any zone."
+msgid_plural "%s exclusions no longer match any zone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/settings.php:790
+msgid "It happens when we change the way a zone is recognised. That zone is getting the surcharge again: check it, then clear these."
+msgstr ""
+
+#: includes/admin/views/settings.php:805
+msgid "Clear the orphans"
+msgstr ""
+
+#: includes/admin/views/settings.php:814
+msgid "Your own rules"
+msgstr ""
+
+#: includes/admin/views/settings.php:816
+msgid "Rules you write yourself work everywhere, whatever your plan covers. Export them, change them in a spreadsheet, load them back."
+msgstr ""
+
+#: includes/admin/views/settings.php:824
+msgid "CSV file"
+msgstr ""
+
+#: includes/admin/views/settings.php:829
+msgid "Load"
+msgstr ""
+
+#: includes/admin/views/settings.php:834
+msgid "Export my rules"
+msgstr ""
+
+#: includes/admin/views/settings.php:850
+msgid "Loading a file replaces your rules with the ones in it. The Mentora data is never touched."
+msgstr ""
+
+#. translators: %s: how many datasets are installed.
+#: includes/admin/views/settings.php:865
+#, php-format
+msgid "%s Mentora dataset"
+msgid_plural "%s Mentora datasets"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: dataset version.
+#: includes/admin/views/settings.php:874
+#, php-format
+msgid "version %s"
+msgstr ""
+
+#. translators: %s: how many rules the merchant wrote.
+#: includes/admin/views/settings.php:878
+#, php-format
+msgid "%s rule of yours"
+msgid_plural "%s rules of yours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/settings.php:936
+msgid "More than one carrier covers the same country."
+msgstr ""
+
+#: includes/admin/views/settings.php:937
+msgid "Carriers do not always agree: where an address is on more than one list, the surcharge follows the most remote tier of those lists."
+msgstr ""
+
+#. translators: 1: names of the carrier datasets, joined with a plus sign. 2: how many countries they both cover.
+#: includes/admin/views/settings.php:947
+#, php-format
+msgid "%1$s: %2$s country in common."
+msgid_plural "%1$s: %2$s countries in common."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/settings.php:977
+msgid "Each rule carries the register it comes from, in the Source column. Which destinations carry a surcharge, and in which tier, is Mentora's own judgement: the postal operators and the Universal Postal Union neither provide nor endorse it."
+msgstr ""
+
+#: includes/admin/views/settings.php:983
+msgid "Runs the matching engine against the installed rules, without touching the cart."
+msgstr ""
+
+#: includes/admin/views/settings.php:1001
+msgid "City"
+msgstr ""
+
+#: includes/admin/views/settings.php:1004
+msgid "Check"
+msgstr ""
+
+#: includes/admin/views/settings.php:1014
+msgid "match"
+msgstr ""
+
+#: includes/admin/views/settings.php:1015
+msgid "zone"
+msgstr ""
+
+#: includes/admin/views/settings.php:1016
+msgid "dataset"
+msgstr ""
+
+#: includes/class-mrz-client.php:182
+msgid "Invalid dataset name."
+msgstr ""
+
+#: includes/class-mrz-client.php:138
+msgid "Invalid country code."
+msgstr ""
+
+#: includes/class-mrz-client.php:213
+msgid "Invalid update name."
+msgstr ""
+
+#: includes/class-mrz-client.php:301
+msgid "Pro license not active on this site."
+msgstr ""
+
+#: includes/class-mrz-client.php:360
+msgid "Could not read the server response."
+msgstr ""
+
+#: includes/class-mrz-client.php:427
+msgid "The server did not receive a license key for this site."
+msgstr ""
+
+#: includes/class-mrz-client.php:428
+msgid "The server did not recognize this license key."
+msgstr ""
+
+#: includes/class-mrz-client.php:429
+msgid "The license has expired: no new data arrives, and the rules already installed keep working."
+msgstr ""
+
+#: includes/class-mrz-client.php:430
+msgid "This license has no activation left: deactivate another site, or move to a larger plan."
+msgstr ""
+
+#: includes/class-mrz-client.php:431
+msgid "The server asked to wait before the next request."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-mrz-client.php:442
+#, php-format
+msgid "The server responded with an error (%d)."
+msgstr ""
+
+#. translators: %s: name of the recognised locality or zone.
+#: includes/class-mrz-fee.php:258
+#, php-format
+msgid "Remote area surcharge (%s)"
+msgstr ""
+
+#. translators: %s: name of the recognised locality or zone.
+#: includes/class-mrz-fee.php:312
+#, php-format
+msgid "This address is a remote area (%s): a delivery surcharge applies, shown above."
+msgstr ""
+
+#. translators: %s: name of the locality or zone.
+#: includes/class-mrz-fee.php:394
+#, php-format
+msgid "We cannot ship to %s. Contact us and we will find an alternative."
+msgstr ""
+
+#: includes/class-mrz-fee.php:395
+msgid "this destination"
+msgstr ""
+
+#. translators: %s: country code.
+#: includes/class-mrz-importer.php:78
+#, php-format
+msgid "Islands and territories — %s"
+msgstr ""
+
+#: includes/class-mrz-importer.php:104
+msgid "Automatic updates are off: nothing was downloaded."
+msgstr ""
+
+#: includes/class-mrz-importer.php:111
+msgid "The store country is not set in WooCommerce."
+msgstr ""
+
+#: includes/class-mrz-importer.php:183
+msgid "That file could not be read as a CSV."
+msgstr ""
+
+#: includes/class-mrz-importer.php:190
+msgid "My rules"
+msgstr ""
+
+#: includes/class-mrz-importer.php:378
+msgid "The dataset has no name."
+msgstr ""
+
+#: includes/class-mrz-importer.php:406
+msgid "The server did not say which version it has."
+msgstr ""
+
+#: includes/class-mrz-importer.php:502
+msgid "This dataset needs the Pro version."
+msgstr ""
+
+#. translators: 1: the site's PHP memory limit, 2: the memory this plugin needs.
+#: includes/class-mrz-importer.php:513
+#, php-format
+msgid "Carrier datasets are large and this site allows PHP only %1$s of memory. Ask your host to raise it to at least %2$s: the rules already installed keep working in the meantime."
+msgstr ""
+
+#: includes/class-mrz-importer.php:588
+msgid "The dataset is not tied to a country."
+msgstr ""
+
+#: includes/class-mrz-importer.php:709
+msgid "The update could not be read."
+msgstr ""
+
+#: includes/class-mrz-importer.php:713
+msgid "The update belongs to a different dataset."
+msgstr ""
+
+#: includes/class-mrz-importer.php:726
+msgid "This dataset has not been downloaded yet."
+msgstr ""
+
+#: includes/class-mrz-importer.php:733
+msgid "This update starts from a different version of the data."
+msgstr ""
+
+#: includes/class-mrz-importer.php:737
+msgid "The database cannot apply this update safely."
+msgstr ""
+
+#: includes/class-mrz-importer.php:783
+msgid "The update could not be written; nothing was changed."
+msgstr ""
+
+#. translators: %d: number of rules that could not be read.
+#: includes/class-mrz-importer.php:800
+#, php-format
+msgid "%d rule in the update could not be read; nothing was changed."
+msgid_plural "%d rules in the update could not be read; nothing was changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-mrz-importer.php:893
+msgid "The update could not be applied; nothing was changed."
+msgstr ""
+
+#: includes/class-mrz-install.php:87
+msgid "Light surcharge"
+msgstr ""
+
+#: includes/class-mrz-install.php:89
+msgid "Standard remote area"
+msgstr ""
+
+#: includes/class-mrz-install.php:91
+msgid "Hard-to-reach area"
+msgstr ""
+
+#. translators: %d: tier number.
+#: includes/class-mrz-install.php:95
+#, php-format
+msgid "Tier %d"
+msgstr ""
+
+#. translators: 1: list of country names, 2: how many more countries.
+#: includes/class-mrz-upsell.php:122
+#, php-format
+msgid "%1$s and %2$d more country"
+msgid_plural "%1$s and %2$d more countries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of orders, 2: list of country names.
+#: includes/class-mrz-upsell.php:130
+#, php-format
+msgid "%1$d order to %2$s was not evaluated: worldwide coverage comes with Pro."
+msgid_plural "%1$d orders to %2$s were not evaluated: worldwide coverage comes with Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No licence server is configured on this site."
+msgstr ""
+
+#: mentora-remote-zones.php:157
+msgid "Mentora Remote Zones is waiting for WooCommerce: while WooCommerce is not active, no surcharge is calculated and no checkout is blocked. Your zones and amounts are untouched."
+msgstr ""
